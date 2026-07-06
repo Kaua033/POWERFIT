@@ -1,15 +1,11 @@
 package PowerFit.API.TREINOS;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
 public class TreinosDTO {
 
+    private Long ID;
+    private String nome;
 
-   private  Long ID;
- private    String Nome;
+    public TreinosDTO() {}
 
     public Long getID() {
         return ID;
@@ -20,10 +16,10 @@ public class TreinosDTO {
     }
 
     public String getNome() {
-        return Nome;
+        return nome;
     }
 
     public void setNome(String nome) {
-        Nome = nome;
+        this.nome = nome;
     }
 }

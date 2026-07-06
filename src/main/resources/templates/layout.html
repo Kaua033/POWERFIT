@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:fragment="head(titulo, descricao)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" th:content="${descricao}" content="Power Fit - Sistema de gerenciamento de academia">
+    <title th:text="${titulo}">Power Fit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar(paginaAtiva)" class="navbar">
+    <div class="navbar-inner">
+        <a href="/dashboard" class="navbar-brand">
+            <div class="brand-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <span>POWER FIT</span>
+        </a>
+        <div class="navbar-links">
+            <a href="/alunos" class="nav-link" th:classappend="${paginaAtiva == 'alunos' ? 'active' : ''}">
+                <i class="fas fa-users"></i> Alunos
+            </a>
+            <a href="/treinadores" class="nav-link" th:classappend="${paginaAtiva == 'treinadores' ? 'active' : ''}">
+                <i class="fas fa-user-tie"></i> Treinadores
+            </a>
+            <a href="/treinos" class="nav-link" th:classappend="${paginaAtiva == 'treinos' ? 'active' : ''}">
+                <i class="fas fa-calendar-check"></i> Treinos
+            </a>
+            <a href="/logout" class="nav-link" style="color: #ff4757; margin-left: 8px;">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </a>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer">
+    <p>&copy; 2026 POWER FIT - Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>

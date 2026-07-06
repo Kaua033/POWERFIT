@@ -25,11 +25,12 @@ target/
 /dist/
 /nbdist/
 /.nb-gradle/
+/h2DATABASE
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
 ### VS Code ###
 .vscode/
-h2DATABASET/
+
 

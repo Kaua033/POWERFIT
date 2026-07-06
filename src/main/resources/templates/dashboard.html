@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{layout::head('Power Fit - Dashboard', 'Power Fit - Painel de controle')}"></head>
+<body>
+    <nav th:replace="~{layout::navbar('dashboard')}"></nav>
+
+    <div class="container">
+        <div class="dash-header">
+            <div class="dash-header-content">
+                <div>
+                    <h1><span>Dashboard</span></h1>
+                    <p>Vis&atilde;o geral da sua academia</p>
+                </div>
+                <div class="dash-header-accent">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-stats">
+            <div class="dash-stat-card dash-stat-alunos">
+                <div class="dash-stat-bg-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="dash-stat-content">
+                    <div class="dash-stat-number" th:text="${totalAlunos}">0</div>
+                    <div class="dash-stat-label">Alunos</div>
+                </div>
+                <div class="dash-stat-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="dash-stat-trend">
+                    <i class="fas fa-arrow-up"></i> Total
+                </div>
+            </div>
+            <div class="dash-stat-card dash-stat-treinadores">
+                <div class="dash-stat-bg-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="dash-stat-content">
+                    <div class="dash-stat-number" th:text="${totalTreinadores}">0</div>
+                    <div class="dash-stat-label">Treinadores</div>
+                </div>
+                <div class="dash-stat-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="dash-stat-trend">
+                    <i class="fas fa-arrow-up"></i> Total
+                </div>
+            </div>
+            <div class="dash-stat-card dash-stat-treinos">
+                <div class="dash-stat-bg-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="dash-stat-content">
+                    <div class="dash-stat-number" th:text="${totalTreinos}">0</div>
+                    <div class="dash-stat-label">Treinos</div>
+                </div>
+                <div class="dash-stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="dash-stat-trend">
+                    <i class="fas fa-arrow-up"></i> Total
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            <div class="dash-card dash-card-full">
+                <div class="dash-card-header">
+                    <div class="dash-card-header-left">
+                        <i class="fas fa-calendar-check"></i>
+                        <h2>Treinos Dispon&iacute;veis</h2>
+                    </div>
+                    <div class="dash-card-badge" th:text="${totalTreinos}">0</div>
+                </div>
+                <div class="dash-card-body">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome do Treino</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${treinos}">
+                                <td class="dash-td-id" th:text="${t.ID}">1</td>
+                                <td th:text="${t.nome}">Treino A</td>
+                            </tr>
+                            <tr th:if="${treinos == null or #lists.isEmpty(treinos)}">
+                                <td colspan="2">
+                                    <div class="dash-empty">
+                                        <i class="fas fa-dumbbell"></i>
+                                        <p>Nenhum treino cadastrado</p>
+                                        <span>Cadastre treinos na p&aacute;gina de Treinos</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-quick-actions">
+            <a href="/alunos" class="dash-action-card">
+                <i class="fas fa-users"></i>
+                <span>Gerenciar Alunos</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="/treinadores" class="dash-action-card">
+                <i class="fas fa-user-tie"></i>
+                <span>Gerenciar Treinadores</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="/treinos" class="dash-action-card">
+                <i class="fas fa-calendar-check"></i>
+                <span>Gerenciar Treinos</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div th:replace="~{layout::footer}"></div>
+</body>
+</html>

@@ -8,8 +8,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.apache.coyote.http11.Constants.a;
-
 @Controller
 @RequestMapping("/alunos")
 public class AlunoControllerUI {
@@ -25,6 +23,7 @@ public class AlunoControllerUI {
         List<AlunosDTO> alunos = alunosService.listar();
         model.addAttribute("alunos", alunos);
         model.addAttribute("usuario", new AlunosDTO());
+        model.addAttribute("totalAlunos", alunos.size());
         return "alunos";
     }
 

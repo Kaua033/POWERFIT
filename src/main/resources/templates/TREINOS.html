@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{layout::head('Power Fit - Treinos', 'Power Fit - Gerenciar treinos')}"></head>
+<body>
+    <nav th:replace="~{layout::navbar('treinos')}"></nav>
+
+    <div class="container">
+        <div class="header">
+            <h1><span>Treinos</span></h1>
+            <p>Gerencie os treinos da sua academia</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-number" th:text="${#lists.size(treinos)}">0</div>
+                    <div class="stat-label">Total de Treinos</div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${sucesso}" class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${sucesso}">Sucesso!</span>
+        </div>
+
+        <div th:if="${erro}" class="alert alert-error" role="alert">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${erro}">Erro!</span>
+        </div>
+
+        <div class="grid">
+            <section aria-label="Cadastro de treino">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <i class="fas fa-plus-circle"></i>
+                        <h2>Novo Treino</h2>
+                        <div class="badge">Formul&aacute;rio</div>
+                    </div>
+
+                    <form th:action="@{/treinos/criar}" method="post" th:object="${treino}" novalidate>
+                        <div class="form-group">
+                            <label for="nome">
+                                <i class="fas fa-dumbbell"></i> Nome do Treino
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-dumbbell input-icon"></i>
+                                <input type="text" id="nome" class="form-control" th:field="*{nome}" placeholder="Ex: Treino A - Superior" required maxlength="100">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn">
+                            <i class="fas fa-save"></i>
+                            Cadastrar Treino
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section aria-label="Lista de treinos">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-list"></i>
+                        <h2>Treinos Cadastrados</h2>
+                        <div class="badge" th:text="${#lists.size(treinos)}">0</div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Nome do Treino</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="t : ${treinos}">
+                                    <td th:text="${t.ID}">1</td>
+                                    <td th:text="${t.nome}">Treino A</td>
+                                </tr>
+                                <tr th:if="${treinos == null or #lists.isEmpty(treinos)}">
+                                    <td colspan="2">
+                                        <div class="empty-message">
+                                            <i class="fas fa-dumbbell"></i>
+                                            <p>Nenhum treino cadastrado ainda</p>
+                                            <p>Crie o primeiro treino!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div th:replace="~{layout::footer}"></div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{layout::head('Power Fit - Treinadores', 'Power Fit - Gerenciar treinadores')}"></head>
+<body>
+    <nav th:replace="~{layout::navbar('treinadores')}"></nav>
+
+    <div class="container">
+        <div class="header">
+            <h1><span>Treinadores</span></h1>
+            <p>Gerencie os profissionais da sua academia</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-number" th:text="${#lists.size(treinadores)}">0</div>
+                    <div class="stat-label">Total de Treinadores</div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${sucesso}" class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${sucesso}">Sucesso!</span>
+        </div>
+
+        <div th:if="${erro}" class="alert alert-error" role="alert">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${erro}">Erro!</span>
+        </div>
+
+        <div class="grid">
+            <section aria-label="Cadastro de treinador">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h2>Novo Treinador</h2>
+                        <div class="badge">Formul&aacute;rio</div>
+                    </div>
+
+                    <form th:action="@{/treinadores/criar}" method="post" th:object="${treinador}" novalidate>
+                        <div class="form-group">
+                            <label for="nome">
+                                <i class="fas fa-user"></i> Nome
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="nome" class="form-control" th:field="*{nome}" placeholder="Nome completo" required maxlength="100">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="idade">
+                                <i class="fas fa-calendar-alt"></i> Idade
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                                <input type="number" id="idade" class="form-control" th:field="*{idade}" placeholder="Idade" required min="1" max="120">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">
+                                <i class="fas fa-phone"></i> Telefone
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="telefone" class="form-control" th:field="*{telefone}" placeholder="(00) 00000-0000" required maxlength="20">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" class="form-control" th:field="*{email}" placeholder="email@exemplo.com" required maxlength="100">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn">
+                            <i class="fas fa-save"></i>
+                            Cadastrar Treinador
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section aria-label="Lista de treinadores">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-users"></i>
+                        <h2>Treinadores</h2>
+                        <div class="badge" th:text="${#lists.size(treinadores)}">0</div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Nome</th>
+                                    <th scope="col">Idade</th>
+                                    <th scope="col">Telefone</th>
+                                    <th scope="col">Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="t : ${treinadores}">
+                                    <td th:text="${t.ID}">1</td>
+                                    <td th:text="${t.nome}">Jo&atilde;o Silva</td>
+                                    <td th:text="${t.idade}">30</td>
+                                    <td th:text="${t.telefone}">(11) 99999-9999</td>
+                                    <td th:text="${t.email}">joao@email.com</td>
+                                </tr>
+                                <tr th:if="${treinadores == null or #lists.isEmpty(treinadores)}">
+                                    <td colspan="5">
+                                        <div class="empty-message">
+                                            <i class="fas fa-users-slash"></i>
+                                            <p>Nenhum treinador cadastrado ainda</p>
+                                            <p>Cadastre o primeiro treinador!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div th:replace="~{layout::footer}"></div>
+</body>
+</html>

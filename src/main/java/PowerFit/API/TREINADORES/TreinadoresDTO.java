@@ -1,22 +1,14 @@
 package PowerFit.API.TREINADORES;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import org.springframework.stereotype.Component;
-
-@Component
 public class TreinadoresDTO {
 
+    private Long ID;
+    private String nome;
+    private int idade;
+    private String telefone;
+    private String email;
 
-
-     private  Long ID;
-     private String nome;
-     private  int idade;
-     private  String telefone;
-     private  String email;
-
+    public TreinadoresDTO() {}
 
     public Long getID() {
         return ID;
